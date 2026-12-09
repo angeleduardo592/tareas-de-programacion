@@ -6,6 +6,19 @@ Dado el archivo fasta, hacer un programa con las siguientes funcioens
 1. Para todos los encabezados, lo imprima en el formato
 "Organismo <el nombre del fasta>, contig <el contenido del encabezado, sin el ">""
 
+def imprimir_encabezados(nombre_archivo):
+    archivo = open(nombre_archivo)
+    organismo = nombre_archivo.replace(".fasta", "")
+
+    for linea in archivo:
+        if linea[0] == ">":
+            contig = linea.strip().replace(">", "")
+            print("Organismo " + organismo + ", contig " + contig)
+
+    archivo.close()
+
+imprimir_encabezados("16sVarios.fasta")
+
 (2 punto)
 2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC"
 
