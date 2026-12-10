@@ -1,0 +1,108 @@
+Tarea 6.
+
+(3 puntos)
+1. Construye una lista que funcione como un conjunto (set). 
+Esto es, construye una función a la que le pasas una lista y un elemento que agregar pero sólo lo agregue si no existe dentro de la lista,
+también hay que hacer una función que agregue valores (si la llave no existe hay que agregarla y si ya existe hay que sobre-escribir su valor).
+
+def agregar_al_set(lista, elemento):
+    if elemento not in lista:
+        lista.append(elemento)
+
+def agregar_valor(diccionario, llave, valor):
+    diccionario[llave] = valor
+
+# Pruebas de agregar_al_set
+mi_set = []
+agregar_al_set(mi_set, 1)
+agregar_al_set(mi_set, 2)
+agregar_al_set(mi_set, 1)
+print(mi_set)
+
+# Pruebas de agregar_valor
+mi_dic = {}
+agregar_valor(mi_dic, "a", 10)
+print(mi_dic)
+agregar_valor(mi_dic, "a", 99)
+print(mi_dic)
+agregar_valor(mi_dic, "b", 5)
+print(mi_dic)
+
+(4 puntos)
+2. Construye dos listas que funcionen juntas como un diccionario. Por ejemplo, simular el diccionario 
+d = {'uno':1, 'dos':2, 'tercero':3}
+Utilizando las listas debe poder responder
+"la llave uno, tiene valor 1"
+Sugerencia, usar el método index de las listas para buscar la llave y luego el índice para buscar el valor correspondiente.
+
+llaves = ["uno", "dos", "tercero"]
+valores = [1, 2, 3]
+
+llave = "uno"
+posicion = llaves.index(llave)
+valor = valores[posicion]
+
+print("la llave " + llave + ", tiene valor " + str(valor))
+
+(3 puntos)
+3. Hacer una función que convierta un string con nucleótidos en la proteína correspondiente. Sugerencia, crea un diccionario del código genético.
+Nota: los codones de paro comunmente se sustituyen por un asterisco (*). Tener cuidado con qué pasa si la secuencia no tiene una longitud múltiplo de 3
+codigo = {
+    "TTT": "F", "TTC": "F", "TTA": "L", "TTG": "L",
+    "CTT": "L", "CTC": "L", "CTA": "L", "CTG": "L",
+    "ATT": "I", "ATC": "I", "ATA": "I", "ATG": "M",
+    "GTT": "V", "GTC": "V", "GTA": "V", "GTG": "V",
+    "TCT": "S", "TCC": "S", "TCA": "S", "TCG": "S",
+    "CCT": "P", "CCC": "P", "CCA": "P", "CCG": "P",
+    "ACT": "T", "ACC": "T", "ACA": "T", "ACG": "T",
+    "GCT": "A", "GCC": "A", "GCA": "A", "GCG": "A",
+    "TAT": "Y", "TAC": "Y", "TAA": "*", "TAG": "*",
+    "CAT": "H", "CAC": "H", "CAA": "Q", "CAG": "Q",
+    "AAT": "N", "AAC": "N", "AAA": "K", "AAG": "K",
+    "GAT": "D", "GAC": "D", "GAA": "E", "GAG": "E",
+    "TGT": "C", "TGC": "C", "TGA": "*", "TGG": "W",
+    "CGT": "R", "CGC": "R", "CGA": "R", "CGG": "R",
+    "AGT": "S", "AGC": "S", "AGA": "R", "AGG": "R",
+    "GGT": "G", "GGC": "G", "GGA": "G", "GGG": "G"
+
+
+codigo = {
+    "TTT": "F", "TTC": "F", "TTA": "L", "TTG": "L",
+    "CTT": "L", "CTC": "L", "CTA": "L", "CTG": "L",
+    "ATT": "I", "ATC": "I", "ATA": "I", "ATG": "M",
+    "GTT": "V", "GTC": "V", "GTA": "V", "GTG": "V",
+    "TCT": "S", "TCC": "S", "TCA": "S", "TCG": "S",
+    "CCT": "P", "CCC": "P", "CCA": "P", "CCG": "P",
+    "ACT": "T", "ACC": "T", "ACA": "T", "ACG": "T",
+    "GCT": "A", "GCC": "A", "GCA": "A", "GCG": "A",
+    "TAT": "Y", "TAC": "Y", "TAA": "*", "TAG": "*",
+    "CAT": "H", "CAC": "H", "CAA": "Q", "CAG": "Q",
+    "AAT": "N", "AAC": "N", "AAA": "K", "AAG": "K",
+    "GAT": "D", "GAC": "D", "GAA": "E", "GAG": "E",
+    "TGT": "C", "TGC": "C", "TGA": "*", "TGG": "W",
+    "CGT": "R", "CGC": "R", "CGA": "R", "CGG": "R",
+    "AGT": "S", "AGC": "S", "AGA": "R", "AGG": "R",
+    "GGT": "G", "GGC": "G", "GGA": "G", "GGG": "G"
+}
+
+def Traducir(adn):
+    adn = adn.upper()
+    proteina = ""
+    posicion = 0
+
+    while posicion + 2 < len(adn):
+        codon = adn[posicion] + adn[posicion + 1] + adn[posicion + 2]
+        proteina = proteina + codigo[codon]
+        posicion = posicion + 3
+
+    return proteina
+
+
+print(Traducir("ATGGCC") == "MA")  
+print(Traducir("ATGTAA") == "M*")     
+print(Traducir("ATGGCCA") == "MA")  
+print(Traducir("ATGGCCAT") == "MA")   
+print(Traducir("AT") == "")      
+print(Traducir("") == "")             
+
+
